@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Administrativo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <aside class="sidebar" id="sidebar">
+      <h2>Admin</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Usuarios</a>
+      <a href="#">Reportes</a>
+      <a href="#">Configuracion</a>
+    </aside>
+
+    <div class="main">
+      <header>
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <button class="theme-toggle" id="themeBtn">🌙 / ☀️</button>
+      </header>
+
+      <section class="content">
+        <div class="card">
+          <h3>Ventas</h3>
+          <p>Ultima Semana</p>
+          <div class="chart">
+            <!-- /* Revisar estilos*/ -->
+            <div class="bar" style="--h: 40%"></div>
+            <div class="bar" style="--h: 70%"></div>
+            <div class="bar" style="--h: 55%"></div>
+            <div class="bar" style="--h: 90%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Usuarios</h3>
+          <p>1.254 activos</p>
+        </div>
+        <div class="card">
+          <h3>Ingresos</h3>
+          <p>$12.450</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+:root {
+  --bg: #f4f6f8;
+  --bg-alt: #ffffff;
+  --text: #1f2937;
+  --primary: #2563eb;
+  --sidebar: #111827;
+  --sidebar-text: #e5e7eb;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-alt: #020617;
+  --text: #e5e7eb;
+  --primary: #38bdf8;
+  --sidebar: #020617;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+  transition: all 0.3 ease;
+}
+
+.close-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--sidebar-text);
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--sidebar);
+  color: var(--sidebar-text);
+  padding: 1rem;
+  transition: transform 0.3 ease;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 1rem;
+}
+
+.sidebar a:hover {
+  background-color: var(--sidebar-hover);
+  background-color: #020617;
+  transform: translateX(4px);
+}
+
+.sidebar:hover {
+  background: #1f2937;
+  transform: translateX(5px);
+}
+
+/*HEADER MAIN */
+
+.main {
+  flex: 1;
+}
+
+header {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  background: var(--bg-alt);
+}
+
+.menu-btn,
+.theme-toggle {
+  cursor: pointer;
+  padding: .5rem;
+}
+
+/*GRID*/
+
+.content {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(autofit, minmax(220px, 1fr));
+  gap: 1rem;
+  border: 1px solid black;
+}
+
+.card {
+  background: var(--bg-alt);
+  padding: 1rem;
+  border-radius: 1rem;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/*GRAFICO*/
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  height: 120px;
+  gap: 0.5rem;
+}
+
+.bar {
+  flex: 1;
+  background: var(--primary);
+  animation: grow 1s ease forwards;
+}
+
+@keyframes grow {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--h);
+  }
+}
+
+/* =====================
+RESPONSIVE
+===================== */
+
+@media (min-width: 769px) {
+  .menu-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
